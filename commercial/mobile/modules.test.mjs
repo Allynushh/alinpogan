@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {MODULES,recordFromForm} from './www/modules.mjs';
+const m=id=>MODULES.find(x=>x.id===id);
+test('13 modules unique',()=>{assert.equal(MODULES.length,13);assert.equal(new Set(MODULES.map(x=>x.table)).size,13);});
+test('company from context not form',()=>assert.deepEqual(recordFromForm(m('sites'),{name:'QA',company_id:'B'},'A'),{company_id:'A',name:'QA'}));
+test('required field',()=>assert.throws(()=>recordFromForm(m('sites'),{},'A')));
+test('fuel overhead only',()=>assert.throws(()=>recordFromForm(m('expenses'),{category:'fuel',site_id:'site',description:'QA',net_amount:'1',expense_date:'2026-12-26'},'A'),/Motorina/));
+test('negative value rejected',()=>assert.throws(()=>recordFromForm(m('finance'),{site_id:'s',kind:'invoice',amount:'-1',reference:'a',entry_date:'2026-12-26'},'A')));
+test('employees cannot be authored by client form',()=>assert.equal(m('reports').fields.some(x=>x.name==='created_by'),false));

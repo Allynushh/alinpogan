@@ -1,0 +1,1 @@
+{"name":"alpodec-pro-mobile","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test modules.test.mjs","sync":"cap sync","android":"cap open android","ios":"cap open ios"},"dependencies":{"@capacitor/core":"8.7.2","@capacitor/android":"8.7.2","@capacitor/ios":"8.7.2"},"devDependencies":{"@capacitor/cli":"8.7.2"}}
